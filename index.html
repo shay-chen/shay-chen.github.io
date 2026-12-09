@@ -389,6 +389,13 @@ section + section {
   object-fit: contain;
   transition: transform 0.3s ease;
 }
+.project-image--diagram {
+  padding: 6px;
+  background: #fff;
+}
+.project-image--diagram img {
+  aspect-ratio: auto;
+}
 .project-card:hover .project-image img {
   transform: scale(1.03);
 }
@@ -697,8 +704,8 @@ section + section {
       <div class="projects-grid">
 
         <article class="project-card">
-          <a class="project-image" href="assets/rost-avatar-reenactment.jpg">
-            <img src="assets/rost-avatar-reenactment.jpg" alt="RoST-Avatar reenactment result">
+          <a class="project-image project-image--diagram" href="assets/rost-avatar-architecture.webp" aria-label="View the full RoST-Avatar architecture diagram">
+            <img src="assets/rost-avatar-architecture.webp" width="1800" height="990" alt="RoST-Avatar architecture showing cross-branch feature routing, source-relative Gaussian state transport, and target-view rendering.">
           </a>
           <div class="project-info">
             <div class="project-meta">
