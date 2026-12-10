@@ -253,6 +253,7 @@ section + section {
   font-size: 0.95rem;
   line-height: 1.75;
 }
+.bio + .bio { margin-top: 10px; }
 
 .focus-tags {
   display: flex;
@@ -460,9 +461,13 @@ section + section {
   font-weight: 600;
   transition: all 0.2s ease;
 }
-.project-link:hover {
+a.project-link:hover {
   background: var(--accent);
   color: white;
+}
+.project-link--pending {
+  background: var(--border-light);
+  color: var(--ink-secondary);
 }
 .project-link svg {
   width: 13px;
@@ -663,7 +668,13 @@ section + section {
         <span class="section-subtitle">关于我</span>
       </div>
       <p class="bio">
-        Hi, I'm Shay, a master's student at Shandong University. I use <strong>3D Gaussian Splatting</strong> to animate portrait avatars and reconstruct vehicles from multi-view photos. I also work on controlling facial expressions and emotion in talking-head videos.
+        Hi, I’m Shay! I’m a master’s student in Control Science and Engineering at Shandong University in Weihai. I earned my bachelor’s degree in automation at Qingdao University.
+      </p>
+      <p class="bio">
+        I enjoy seeing what we can build from everyday photos and videos. I use <strong>3D Gaussian Splatting</strong> to animate portraits and reconstruct vehicles from multiple views. I also work on controlling emotion in talking-head videos, and I’m excited to explore how 3D reconstruction can make driving simulations more realistic.
+      </p>
+      <p class="bio">
+        I’m always happy to talk about 3D vision or hear what you’re working on. Feel free to say hi!
       </p>
       <div class="focus-tags">
         <span class="focus-tag">3D Gaussian Splatting</span>
@@ -715,6 +726,9 @@ section + section {
             <h3>RoST-Avatar</h3>
             <p class="project-desc">Animates a portrait from a single photo using expressions and head poses from a driving video.</p>
             <p class="project-detail">Routes local features across branches and adapts Gaussian geometry and appearance from a reusable source state.</p>
+            <div class="project-links">
+              <span class="project-link project-link--pending">Code Coming Soon</span>
+            </div>
           </div>
         </article>
 
