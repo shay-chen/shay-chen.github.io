@@ -6,25 +6,19 @@
 <title>Shay Chen · 陈潇逸</title>
 <style>
 :root {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --ink: #1a1a1a;
-  --ink-secondary: #4a4a4a;
-  --muted: #7a7a72;
-  --accent: #2d5a45;
-  --accent-light: #e8f0eb;
-  --accent-hover: #1e3d2f;
-  --warm: #c4725a;
-  --warm-light: #fdf5f2;
-  --border: #e8e6e1;
-  --border-light: #f0eeea;
-  --sans: "Trebuchet MS", Helvetica, "PingFang SC", "Noto Sans SC", sans-serif;
-  --mono: "SF Mono", "Fira Code", "JetBrains Mono", monospace;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
-  --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
-  --shadow-lg: 0 8px 30px rgba(0,0,0,0.08);
-  --radius: 12px;
-  --radius-lg: 16px;
+  --paper: #ffffff;
+  --ink: #111111;
+  --ink-2: #3a3a3a;
+  --ink-3: #6b6b6b;
+  --ink-4: #999999;
+  --rule: #e4e4e4;
+  --rule-soft: #f0f0f0;
+  --accent: #b4532a;
+  --accent-soft: #fdf5f1;
+  --link: #2b5c8f;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, "PingFang SC", sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -32,807 +26,636 @@ html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--paper);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 0.9375rem;
+  font-size: 15px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
 }
 
 a {
-  color: var(--accent);
+  color: var(--link);
   text-decoration: none;
-  transition: color 0.2s ease;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.15s ease, color 0.15s ease;
 }
-a:hover { color: var(--warm); }
-a:focus-visible {
-  outline: 2px solid var(--warm);
-  outline-offset: 4px;
-  border-radius: 3px;
-}
+a:hover { border-bottom-color: currentColor; }
 
-p, h1, h2, h3 { margin: 0; }
-h1, h2, h3 { font-weight: 650; line-height: 1.3; }
+p, h1, h2, h3, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
 
 .wrap {
-  width: min(1100px, calc(100% - clamp(32px, 8vw, 100px)));
+  width: min(880px, calc(100% - clamp(40px, 12vw, 120px)));
   margin-inline: auto;
+}
+
+/* ── Reveal animation ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.in { opacity: 1; transform: none; }
+.reveal.d1 { transition-delay: 0.08s; }
+.reveal.d2 { transition-delay: 0.16s; }
+.reveal.d3 { transition-delay: 0.24s; }
+
+/* ── Icons ── */
+.ico {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
 }
 
 /* ── Header ── */
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 100;
-  background: var(--bg);
-  border-bottom: 1px solid var(--border-light);
+  z-index: 50;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule);
 }
-
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 60px;
+  height: 56px;
 }
-
 .wordmark {
-  font: italic 1.15rem/1.1 var(--sans);
+  font: italic 1.1rem/1 var(--serif);
   color: var(--ink);
-  letter-spacing: -0.03em;
-  text-decoration: none;
+  letter-spacing: -0.01em;
+  border: 0;
 }
-.wordmark:hover { color: var(--accent); }
+.wordmark:hover { border: 0; color: var(--accent); }
 
-nav { display: flex; gap: 4px; }
+nav { display: flex; gap: 26px; }
 nav a {
-  padding: 6px 14px;
-  border-radius: 8px;
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: all 0.2s ease;
-}
-nav a:hover {
-  color: var(--ink);
-  background: var(--accent-light);
-}
-
-/* ── Hero ── */
-.hero {
-  padding: clamp(48px, 8vw, 80px) 0 clamp(32px, 5vw, 48px);
-  border-bottom: 1px solid var(--border-light);
-}
-
-.hero-grid {
-  display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: clamp(32px, 5vw, 64px);
-  align-items: start;
-}
-
-.hero-photo-wrap {
-  position: relative;
-}
-
-.hero-photo {
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  object-fit: cover;
-  object-position: center 30%;
-  border: 3px solid var(--surface);
-  box-shadow: var(--shadow-md), 0 0 0 1px var(--border);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-.hero-photo:hover {
-  transform: scale(1.03);
-  box-shadow: var(--shadow-lg), 0 0 0 1px var(--border);
-}
-
-.hero-status {
-  position: absolute;
-  bottom: 8px;
-  right: 8px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: #4ade80;
-  border: 3px solid var(--bg);
-}
-
-.hero-content { padding-top: 8px; }
-
-.hero-name {
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.15;
-}
-
-.hero-name-zh {
-  margin-top: 6px;
-  color: var(--warm);
-  font-size: 1.05rem;
-  font-weight: 500;
-  letter-spacing: 0.15em;
-}
-
-.hero-affiliation {
-  margin-top: 16px;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.hero-detail {
-  color: var(--muted);
-  font-size: 0.92rem;
-  margin-top: 4px;
-}
-
-.hero-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-  list-style: none;
-  padding: 0;
-}
-
-.hero-links li a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  transition: all 0.2s ease;
+  color: var(--ink-3);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 0;
+  transition: color 0.2s ease;
 }
-.hero-links li a:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-  box-shadow: var(--shadow-sm);
+nav a .ico { width: 14px; height: 14px; stroke-width: 1.8; opacity: 0.75; transition: transform 0.25s ease, opacity 0.2s ease; }
+nav a:hover { color: var(--ink); border: 0; }
+nav a:hover .ico { transform: translateY(-2px); opacity: 1; }
+
+/* ── Hero ── */
+.hero { padding: clamp(56px, 9vw, 96px) 0 clamp(40px, 6vw, 64px); }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(32px, 6vw, 72px);
+  align-items: end;
 }
-.hero-links svg {
-  width: 15px;
-  height: 15px;
-  fill: currentColor;
-  flex: none;
+.hero-photo {
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 30%;
+  order: 2;
+  box-shadow: 0 0 0 1px var(--rule), 0 10px 30px -12px rgba(0,0,0,0.28);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
 }
+.hero-photo:hover {
+  transform: scale(1.06) rotate(-1.5deg);
+  box-shadow: 0 0 0 1px var(--accent), 0 18px 40px -14px rgba(180, 83, 42, 0.4);
+}
+
+.hero-name {
+  font: 400 clamp(2.4rem, 5.5vw, 3.6rem)/1.05 var(--serif);
+  letter-spacing: -0.025em;
+}
+.hero-name-zh {
+  margin-top: 10px;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  letter-spacing: 0.3em;
+  color: var(--ink-3);
+}
+.hero-meta {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-3);
+  font-size: 14px;
+  line-height: 1.75;
+}
+.hero-meta strong { color: var(--ink); font-weight: 600; }
+
+.hero-links { display: flex; gap: 22px; margin-top: 18px; font-size: 13px; letter-spacing: 0.03em; }
+.hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 3px;
+  transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.hero-links a:hover { color: var(--accent); border-bottom-color: var(--accent); transform: translateY(-1px); }
+.hero-links .ico { width: 15px; height: 15px; }
 
 /* ── Sections ── */
-.content-area {
-  padding-block: clamp(32px, 5vw, 56px) 48px;
-}
+section { scroll-margin-top: 72px; }
+section + section { margin-top: clamp(48px, 7vw, 76px); }
 
-section {
-  scroll-margin-top: 80px;
+.section-head {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0 clamp(24px, 5vw, 56px);
+  align-items: baseline;
+  padding-top: 18px;
+  border-top: 1px solid var(--ink);
+  margin-bottom: 26px;
 }
-section + section {
-  margin-top: clamp(36px, 5vw, 52px);
-}
-
-.section-header {
-  display: flex;
+.section-head h2 {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--border-light);
+  gap: 8px;
+  font: 400 13px/1 var(--sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
 }
+.section-head h2 .ico { width: 15px; height: 15px; color: var(--accent); }
+.section-head .zh { font-family: var(--serif); font-size: 13px; color: var(--ink-4); letter-spacing: 0.2em; }
 
-.section-icon {
-  font-size: 1.2rem;
-  line-height: 1;
+.section-body {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0 clamp(24px, 5vw, 56px);
 }
-
-.section-header h2 {
-  font-size: 1.35rem;
-  letter-spacing: -0.02em;
-}
-
-.section-subtitle {
-  color: var(--warm);
-  font-size: 0.85rem;
-  font-weight: 500;
-  margin-left: auto;
-}
+.section-body > .content { grid-column: 2; }
 
 /* ── About ── */
 .bio {
-  max-width: 62ch;
-  color: var(--ink-secondary);
-  font-size: 0.95rem;
-  line-height: 1.75;
+  color: var(--ink-2);
+  font-size: 15.5px;
+  line-height: 1.8;
+  max-width: 60ch;
 }
-.bio + .bio { margin-top: 10px; }
+.bio + .bio { margin-top: 14px; }
+.bio strong { color: var(--ink); font-weight: 600; }
 
 .focus-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
+  gap: 8px 10px;
+  margin-top: 22px;
 }
-
-.focus-tag {
-  padding: 5px 12px;
-  background: var(--accent-light);
-  color: var(--accent);
-  border-radius: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-}
-
-/* ── Experience ── */
-.exp-card {
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 16px;
-  padding: 20px 24px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+.focus-tags span {
+  display: inline-flex;
   align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--ink-2);
   transition: all 0.25s ease;
 }
-.exp-card:hover {
-  box-shadow: var(--shadow-md);
+.focus-tags span .ico { width: 13px; height: 13px; color: var(--accent); }
+.focus-tags span:hover {
   border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
   transform: translateY(-2px);
 }
 
+/* ── Experience ── */
+.exp {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 4px 18px;
+  align-items: center;
+}
 .exp-logo {
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
-  border-radius: 8px;
+  transition: transform 0.3s ease;
 }
-
-.exp-body { min-width: 0; }
-
-.exp-logo-link { display: block; }
-.exp-link { color: var(--ink); text-decoration: none; }
-.exp-link:hover { color: var(--accent); }
-
-.exp-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-}
-
-.exp-header h3 {
-  font-size: 1.05rem;
-}
-.exp-header h3 span {
-  margin-left: 0.3em;
-  color: var(--muted);
-  font-weight: 400;
-  font-size: 0.88rem;
-}
-
-.exp-badge {
+.exp:hover .exp-logo { transform: scale(1.08) rotate(-3deg); }
+.exp-title { font-size: 16px; font-weight: 600; }
+.exp-title span { font-weight: 400; color: var(--ink-3); margin-left: 8px; font-size: 14px; }
+.exp-status {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
-  background: var(--warm-light);
-  color: var(--warm);
-  border-radius: 6px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  gap: 6px;
 }
-.exp-badge::before {
+.exp-status::before {
   content: "";
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: currentColor;
+  background: var(--accent);
   animation: pulse 2s ease-in-out infinite;
 }
-
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-
-.exp-card p {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 0.92rem;
-}
+@keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.7); } }
+.exp p { grid-column: 2 / -1; color: var(--ink-3); font-size: 14.5px; margin-top: 4px; }
 
 /* ── Projects ── */
-.projects-grid {
-  display: grid;
-  gap: 20px;
-}
+.projects { display: grid; gap: 44px; }
 
-.project-card {
+.project {
   display: grid;
-  grid-template-columns: minmax(180px, 30%) 1fr;
-  gap: clamp(16px, 3vw, 28px);
-  padding: 24px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  grid-template-columns: 200px 1fr;
+  gap: 0 clamp(20px, 4vw, 40px);
   align-items: start;
-  transition: all 0.25s ease;
 }
-.project-card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
 .project-image {
   display: block;
   overflow: hidden;
-  border-radius: 10px;
-  background: #171915;
-  border: 1px solid var(--border);
+  background: #f6f6f6;
+  border: 1px solid var(--rule);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
 .project-image img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2 / 1;
-  object-fit: contain;
-  transition: transform 0.3s ease;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.project-image--diagram {
-  padding: 6px;
-  background: #fff;
-}
-.project-image--diagram img {
-  aspect-ratio: auto;
-}
-.project-card:hover .project-image img {
-  transform: scale(1.03);
-}
-
-.project-info { padding-top: 2px; }
+.project-image--diagram { background: #fff; }
+.project-image--diagram img { object-fit: contain; }
+.project-image--wide { background: #fff; }
+.project-image--wide img { aspect-ratio: auto; object-fit: contain; }
+.project:hover .project-image { border-color: var(--accent); box-shadow: 0 12px 30px -16px rgba(180, 83, 42, 0.45); }
+.project:hover .project-image img { transform: scale(1.05); }
 
 .project-meta {
   display: flex;
+  gap: 12px;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
-}
-
-.project-topic {
-  color: var(--accent);
-  font-size: 0.8rem;
-  font-weight: 700;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  color: var(--ink-4);
+  margin-bottom: 8px;
 }
+.project-meta .topic { color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
+.project-meta .topic .ico { width: 13px; height: 13px; }
 
-.project-year {
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
+.project h3 {
+  font: 400 1.4rem/1.2 var(--serif);
+  letter-spacing: -0.015em;
+  transition: color 0.25s ease;
 }
+.project:hover h3 { color: var(--accent); }
+.project-desc { margin-top: 8px; color: var(--ink-2); font-size: 14.5px; }
+.project-detail { margin-top: 4px; color: var(--ink-3); font-size: 14px; line-height: 1.65; }
 
-.project-info h3 {
-  font-size: 1.2rem;
-  letter-spacing: -0.02em;
-}
-
-.project-desc {
-  margin-top: 6px;
-  color: var(--ink-secondary);
-  font-size: 0.92rem;
-  line-height: 1.6;
-}
-
-.project-detail {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.55;
-}
-
-.project-links {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.project-link {
+.project-links { margin-top: 12px; display: flex; gap: 18px; font-size: 13px; }
+.project-links a {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 12px;
-  background: var(--accent-light);
-  color: var(--accent);
-  border-radius: 6px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  transition: all 0.2s ease;
+  color: var(--link);
+  border-bottom: 1px solid currentColor;
+  transition: transform 0.2s ease, color 0.2s ease;
 }
-a.project-link:hover {
-  background: var(--accent);
-  color: white;
-}
-.project-link--pending {
-  background: var(--border-light);
-  color: var(--ink-secondary);
-}
-.project-link svg {
-  width: 13px;
-  height: 13px;
-  fill: currentColor;
-}
+.project-links a:hover { color: var(--accent); transform: translateX(3px); }
+.project-links .ico { width: 13px; height: 13px; }
+.project-links .pending { color: var(--ink-4); font-style: italic; display: inline-flex; align-items: center; gap: 5px; }
 
 /* ── Education ── */
-.edu-list {
+.edu { display: grid; gap: 26px; }
+.edu-item {
   display: grid;
-  gap: 12px;
+  grid-template-columns: 200px 1fr;
+  gap: 0 clamp(20px, 4vw, 40px);
+  align-items: start;
 }
-
-.edu-card {
-  display: grid;
-  grid-template-columns: 52px 1fr;
-  gap: 16px;
-  padding: 18px 20px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  align-items: center;
-  transition: all 0.25s ease;
-}
-.edu-card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
+.edu-left { display: flex; gap: 12px; align-items: center; }
 .edu-crest {
-  width: 52px;
-  height: 52px;
+  width: 40px;
+  height: 40px;
   object-fit: contain;
-  padding: 4px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  flex: none;
+  transition: transform 0.3s ease;
 }
-
-.edu-info { display: grid; gap: 2px; }
-
-.edu-link { color: var(--ink); text-decoration: none; }
-.edu-link:hover { color: var(--accent); }
-.edu-dept-link { color: var(--muted); text-decoration: none; }
-.edu-dept-link:hover { color: var(--accent); text-decoration: underline; }
-
-.edu-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 2px 12px;
-}
-
-.edu-header strong { font-weight: 650; }
-.edu-header time {
-  color: var(--muted);
-  font-size: 0.85rem;
-  font-variant-numeric: tabular-nums;
-}
-
-.edu-info p {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
+.edu-item:hover .edu-crest { transform: scale(1.1) rotate(-3deg); }
+.edu-school { font-weight: 600; font-size: 15px; }
+.edu-time { font-family: var(--mono); font-size: 11px; color: var(--ink-4); letter-spacing: 0.04em; margin-top: 2px; }
+.edu-right p { color: var(--ink-3); font-size: 14.5px; }
+.edu-right a { color: var(--ink-3); border-bottom: 1px solid var(--rule); transition: color 0.2s ease, border-color 0.2s ease; }
+.edu-right a:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 /* ── Footer ── */
 .site-footer {
-  padding: 20px 0 28px;
-  border-top: 1px solid var(--border-light);
+  margin-top: clamp(56px, 8vw, 88px);
+  padding: 22px 0 36px;
+  border-top: 1px solid var(--rule);
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  color: var(--muted);
-  font-size: 0.85rem;
+  color: var(--ink-4);
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
 }
+.site-footer a { color: var(--ink-3); border: 0; display: inline-flex; align-items: center; gap: 5px; transition: transform 0.2s ease, color 0.2s ease; }
+.site-footer a:hover { color: var(--accent); border: 0; transform: translateY(-2px); }
+.site-footer .ico { width: 13px; height: 13px; }
 
-.site-footer a {
-  color: var(--muted);
-  font-weight: 500;
-}
-.site-footer a:hover { color: var(--accent); }
-
-/* ── Animations ── */
-.fade-in {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
-.fade-in.visible {
-  opacity: 1;
-  transform: translateY(0);
+/* ── Progress bar ── */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: var(--accent);
+  width: 0%;
+  z-index: 100;
+  transition: width 0.1s linear;
 }
 
 /* ── Responsive ── */
-@media (max-width: 768px) {
-  .hero-grid {
-    grid-template-columns: 1fr;
-    text-align: center;
-  }
-  .hero-photo-wrap {
-    justify-self: center;
-  }
-  .hero-photo {
-    width: 140px;
-    height: 140px;
-  }
-  .hero-links { justify-content: center; }
-  .hero-status { bottom: 4px; right: 4px; }
-
-  .project-card {
-    grid-template-columns: 1fr;
-  }
-  .project-image {
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 500px) {
-  .header-inner {
-    flex-direction: column;
-    height: auto;
-    padding: 10px 0;
-    gap: 6px;
-  }
-  nav { gap: 0; }
-  nav a { padding: 5px 10px; font-size: 0.8rem; }
-  .edu-card { grid-template-columns: 1fr; }
-  .edu-crest { display: none; }
-  .exp-card { grid-template-columns: 1fr; }
+@media (max-width: 720px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-photo { order: 0; width: 132px; height: 132px; }
+  .section-head, .section-body { grid-template-columns: 1fr; gap: 10px; }
+  .section-body > .content { grid-column: 1; }
+  .project, .edu-item { grid-template-columns: 1fr; gap: 14px; }
+  .project-image { max-width: 320px; }
+  nav { gap: 16px; }
+  nav a { font-size: 12px; }
+  nav a .ico { display: none; }
+  .exp { grid-template-columns: 1fr; }
   .exp-logo { display: none; }
+}
+@media (max-width: 460px) {
+  .header-inner { height: auto; padding: 12px 0; flex-direction: column; gap: 10px; }
+  .hero-links { flex-wrap: wrap; gap: 14px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fade-in { opacity: 1; transform: none; }
+  .reveal { opacity: 1; transform: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 </style>
 </head>
 <body>
 
-<!-- Header -->
+<div class="progress" id="progress"></div>
+
 <header class="site-header">
   <div class="wrap header-inner">
     <a href="#top" class="wordmark">shay.chen</a>
     <nav>
-      <a href="#home">About</a>
-      <a href="#experience">Experience</a>
-      <a href="#research">Projects</a>
-      <a href="#education">Education</a>
+      <a href="#home">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        About
+      </a>
+      <a href="#experience">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Experience
+      </a>
+      <a href="#research">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        Projects
+      </a>
+      <a href="#education">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+        Education
+      </a>
     </nav>
   </div>
 </header>
 
-<!-- Hero -->
-<section class="hero" id="top">
-  <div class="wrap">
+<div class="wrap">
+
+  <section class="hero" id="top">
     <div class="hero-grid">
-      <div class="hero-photo-wrap">
-        <img class="hero-photo" src="assets/profile-photo.jpg" alt="Portrait of Shay Chen">
-        <span class="hero-status" title="Available"></span>
-      </div>
-      <div class="hero-content">
+      <div class="reveal">
         <h1 class="hero-name">Shay Chen</h1>
         <div class="hero-name-zh">陈潇逸</div>
-        <div class="hero-affiliation">Shandong University</div>
-        <div class="hero-detail">School of Airspace Science and Engineering</div>
-        <div class="hero-detail">M.S. student in Control Science and Engineering</div>
+        <div class="hero-meta">
+          <strong>Shandong University</strong><br>
+          School of Airspace Science and Engineering<br>
+          M.S. student in Control Science and Engineering
+        </div>
         <ul class="hero-links">
           <li><a href="mailto:19959511678@163.com">
-            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
             Email
           </a></li>
           <li><a href="https://github.com/shay-chen" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
             GitHub
           </a></li>
-
         </ul>
       </div>
+      <img class="hero-photo reveal d1" src="assets/profile-photo.jpg" alt="Portrait of Shay Chen">
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Content -->
-<main class="content-area">
-  <div class="wrap">
+  <section id="home">
+    <div class="section-head reveal">
+      <h2>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        About
+      </h2>
+      <span class="zh">关于我</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <p class="bio reveal">Hi, I'm Shay! I'm a master's student in Control Science and Engineering at Shandong University in Weihai. I earned my bachelor's degree in automation at Qingdao University.</p>
+        <p class="bio reveal d1">I enjoy seeing what we can build from everyday photos and videos. I use <strong>3D Gaussian Splatting</strong> to animate portraits and reconstruct vehicles from multiple views. I also work on controlling emotion in talking-head videos, and I'm excited to explore how 3D reconstruction can make driving simulations more realistic.</p>
+        <p class="bio reveal d2">I'm always happy to talk about 3D vision or hear what you're working on. Feel free to say hi!</p>
+        <div class="focus-tags reveal d3">
+          <span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>3D Gaussian Splatting</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>Multi-view Reconstruction</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>Facial Animation</span>
+          <span><svg class="ico" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>Talking Head Generation</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- About -->
-    <section id="home" class="fade-in">
-      <div class="section-header">
-        <span class="section-icon">👋</span>
-        <h2>About Me</h2>
-        <span class="section-subtitle">关于我</span>
-      </div>
-      <p class="bio">
-        Hi, I’m Shay! I’m a master’s student in Control Science and Engineering at Shandong University in Weihai. I earned my bachelor’s degree in automation at Qingdao University.
-      </p>
-      <p class="bio">
-        I enjoy seeing what we can build from everyday photos and videos. I use <strong>3D Gaussian Splatting</strong> to animate portraits and reconstruct vehicles from multiple views. I also work on controlling emotion in talking-head videos, and I’m excited to explore how 3D reconstruction can make driving simulations more realistic.
-      </p>
-      <p class="bio">
-        I’m always happy to talk about 3D vision or hear what you’re working on. Feel free to say hi!
-      </p>
-      <div class="focus-tags">
-        <span class="focus-tag">3D Gaussian Splatting</span>
-        <span class="focus-tag">Multi-view Reconstruction</span>
-        <span class="focus-tag">Facial Animation</span>
-        <span class="focus-tag">Talking Head Generation</span>
-      </div>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience" class="fade-in">
-      <div class="section-header">
-        <span class="section-icon">💼</span>
-        <h2>Experience</h2>
-        <span class="section-subtitle">实习经历</span>
-      </div>
-      <div class="exp-card">
-        <a href="https://www.zyt.com/" target="_blank" rel="noopener" class="exp-logo-link">
-          <img class="exp-logo" src="assets/zhuoyu-tech.png" alt="Zhuoyu Technology">
-        </a>
-        <div class="exp-body">
-          <div class="exp-header">
-            <h3><a href="https://www.zyt.com/" target="_blank" rel="noopener" class="exp-link">Zhuoyu Technology</a> <span>卓驭科技</span></h3>
-            <span class="exp-badge">Upcoming</span>
-          </div>
+  <section id="experience">
+    <div class="section-head reveal">
+      <h2>
+        <svg class="ico" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        Experience
+      </h2>
+      <span class="zh">实习经历</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <div class="exp reveal">
+          <a href="https://www.zyt.com/" target="_blank" rel="noopener"><img class="exp-logo" src="assets/zhuoyu-tech.png" alt="Zhuoyu Technology"></a>
+          <div class="exp-title"><a href="https://www.zyt.com/" target="_blank" rel="noopener" style="color:inherit;border:0">Zhuoyu Technology</a><span>卓驭科技</span></div>
+          <div class="exp-status">Upcoming</div>
           <p>Joining the team as an intern to work on simulation development for autonomous driving.</p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Projects -->
-    <section id="research" class="fade-in">
-      <div class="section-header">
-        <span class="section-icon">🔥</span>
-        <h2>Selected Projects</h2>
-        <span class="section-subtitle">代表项目</span>
-      </div>
-      <div class="projects-grid">
+  <section id="research">
+    <div class="section-head reveal">
+      <h2>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+        Projects
+      </h2>
+      <span class="zh">代表项目</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <div class="projects">
 
-        <article class="project-card">
-          <a class="project-image project-image--diagram" href="assets/rost-avatar-architecture.webp" aria-label="View the full RoST-Avatar architecture diagram">
-            <img src="assets/rost-avatar-architecture.webp" width="1800" height="990" alt="RoST-Avatar architecture showing cross-branch feature routing, source-relative Gaussian state transport, and target-view rendering.">
-          </a>
-          <div class="project-info">
-            <div class="project-meta">
-              <span class="project-topic">Gaussian Avatars</span>
-              <span class="project-year">2026</span>
+          <article class="project reveal">
+            <a class="project-image project-image--diagram" href="assets/rost-avatar-architecture.webp">
+              <img src="assets/rost-avatar-architecture.webp" alt="RoST-Avatar architecture diagram">
+            </a>
+            <div>
+              <div class="project-meta">
+                <span class="topic"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Gaussian Avatars</span>
+                <span>2026</span>
+              </div>
+              <h3>RoST-Avatar</h3>
+              <p class="project-desc">Animates a portrait from a single photo using expressions and head poses from a driving video.</p>
+              <p class="project-detail">Routes local features across branches and adapts Gaussian geometry and appearance from a reusable source state.</p>
+              <div class="project-links"><span class="pending"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Code coming soon</span></div>
             </div>
-            <h3>RoST-Avatar</h3>
-            <p class="project-desc">Animates a portrait from a single photo using expressions and head poses from a driving video.</p>
-            <p class="project-detail">Routes local features across branches and adapts Gaussian geometry and appearance from a reusable source state.</p>
-            <div class="project-links">
-              <span class="project-link project-link--pending">Code Coming Soon</span>
-            </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="project-card">
-          <a class="project-image" href="assets/mad-cars-render.jpg">
-            <img src="assets/mad-cars-render.jpg" alt="MAD-Cars reconstruction render">
-          </a>
-          <div class="project-info">
-            <div class="project-meta">
-              <span class="project-topic">3D Reconstruction</span>
-              <span class="project-year">2026</span>
+          <article class="project reveal">
+            <a class="project-image" href="assets/mad-cars-render.jpg">
+              <img src="assets/mad-cars-render.jpg" alt="MAD-Cars reconstruction render">
+            </a>
+            <div>
+              <div class="project-meta">
+                <span class="topic"><svg class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>3D Reconstruction</span>
+                <span>2026</span>
+              </div>
+              <h3>MAD-Cars</h3>
+              <p class="project-desc">Reconstructs individual vehicles from multi-view photos and renders them from new viewpoints.</p>
+              <p class="project-detail">Uses COLMAP for sparse reconstruction, vehicle masks for point filtering, and per-vehicle Gaussian optimization.</p>
+              <div class="project-links">
+                <a href="https://github.com/shay-chen/mad-cars-3dgs" target="_blank" rel="noopener">
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+                  View code
+                </a>
+              </div>
             </div>
-            <h3>MAD-Cars</h3>
-            <p class="project-desc">Reconstructs individual vehicles from multi-view photos and renders them from new viewpoints.</p>
-            <p class="project-detail">Uses COLMAP for sparse reconstruction, vehicle masks for point filtering, and per-vehicle Gaussian optimization.</p>
-            <div class="project-links">
-              <a class="project-link" href="https://github.com/shay-chen/mad-cars-3dgs" aria-label="View MAD-Cars code on GitHub" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                View Code
-              </a>
-            </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="project-card">
-          <a class="project-image" href="assets/behemotalker-expressions.jpg">
-            <img src="assets/behemotalker-expressions.jpg" alt="BehEmoTalker expression editing">
-          </a>
-          <div class="project-info">
-            <div class="project-meta">
-              <span class="project-topic">Talking Heads</span>
-              <span class="project-year">2025–2026</span>
+          <article class="project reveal">
+            <a class="project-image project-image--wide" href="https://raw.githubusercontent.com/shay-chen/BehEmoTalker/main/asset/fig1_overview.png" target="_blank" rel="noopener">
+              <img src="https://raw.githubusercontent.com/shay-chen/BehEmoTalker/main/asset/fig1_overview.png" alt="BehEmoTalker architecture: static expression conditioning, gaze-pose conditioning, and joint conditional expression modeling" loading="lazy">
+            </a>
+            <div>
+              <div class="project-meta">
+                <span class="topic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>Talking Heads</span>
+                <span>2025–2026</span>
+              </div>
+              <h3>BehEmoTalker</h3>
+              <p class="project-desc">Edits a talking head's emotion using gaze, head pose, and a target expression prior.</p>
+              <p class="project-detail">Refines the expression with audio emotion features and renders it with a frozen EDTalk generator.</p>
+              <div class="project-links">
+                <a href="https://github.com/shay-chen/BehEmoTalker" target="_blank" rel="noopener">
+                  <svg class="ico" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+                  View code
+                </a>
+              </div>
             </div>
-            <h3>BehEmoTalker</h3>
-            <p class="project-desc">Edits a talking head's emotion using gaze, head pose, and a target expression prior.</p>
-            <p class="project-detail">Refines the expression with audio emotion features and renders it with a frozen EDTalk generator.</p>
-            <div class="project-links">
-              <a class="project-link" href="https://github.com/shay-chen/BehEmoTalker" target="_blank" rel="noopener">
-                <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>
-                View Code
-              </a>
-            </div>
-          </div>
-        </article>
+          </article>
 
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section id="education" class="fade-in">
-      <div class="section-header">
-        <span class="section-icon">📖</span>
-        <h2>Education</h2>
-        <span class="section-subtitle">教育经历</span>
-      </div>
-      <div class="edu-list">
-        <div class="edu-card">
-          <a href="https://www.sdu.edu.cn/" target="_blank" rel="noopener">
-            <img class="edu-crest" src="assets/shandong-university.jpg" alt="Shandong University">
-          </a>
-          <div class="edu-info">
-            <div class="edu-header">
-              <strong><a href="https://www.sdu.edu.cn/" target="_blank" rel="noopener" class="edu-link">Shandong University</a></strong>
-              <time>2025–present</time>
-            </div>
-            <p><a href="https://ie.wh.sdu.edu.cn/" target="_blank" rel="noopener" class="edu-dept-link">School of Airspace Science and Engineering</a></p>
-            <p>Master's studies in <a href="https://control.sdu.edu.cn/" target="_blank" rel="noopener" class="edu-dept-link">Control Science and Engineering</a></p>
-          </div>
-        </div>
-        <div class="edu-card">
-          <a href="https://www.qdu.edu.cn/" target="_blank" rel="noopener">
-            <img class="edu-crest" src="assets/qingdao-university.jpg" alt="Qingdao University">
-          </a>
-          <div class="edu-info">
-            <div class="edu-header">
-              <strong><a href="https://www.qdu.edu.cn/" target="_blank" rel="noopener" class="edu-link">Qingdao University</a></strong>
-              <time>2021–2025</time>
-            </div>
-            <p><a href="https://zdh.qdu.edu.cn/" target="_blank" rel="noopener" class="edu-dept-link">School of Automation</a></p>
-            <p>Bachelor's degree in Automation</p>
-          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-  </div>
-</main>
+  <section id="education">
+    <div class="section-head reveal">
+      <h2>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg>
+        Education
+      </h2>
+      <span class="zh">教育经历</span>
+    </div>
+    <div class="section-body">
+      <div class="content">
+        <div class="edu">
+          <div class="edu-item reveal">
+            <div class="edu-left">
+              <a href="https://www.sdu.edu.cn/" target="_blank" rel="noopener"><img class="edu-crest" src="assets/shandong-university.jpg" alt="Shandong University"></a>
+              <div>
+                <div class="edu-school"><a href="https://www.sdu.edu.cn/" target="_blank" rel="noopener" style="color:inherit;border:0">Shandong University</a></div>
+                <div class="edu-time">2025 — present</div>
+              </div>
+            </div>
+            <div class="edu-right">
+              <p><a href="https://ie.wh.sdu.edu.cn/" target="_blank" rel="noopener">School of Airspace Science and Engineering</a></p>
+              <p>Master's studies in <a href="https://control.sdu.edu.cn/" target="_blank" rel="noopener">Control Science and Engineering</a></p>
+            </div>
+          </div>
+          <div class="edu-item reveal d1">
+            <div class="edu-left">
+              <a href="https://www.qdu.edu.cn/" target="_blank" rel="noopener"><img class="edu-crest" src="assets/qingdao-university.jpg" alt="Qingdao University"></a>
+              <div>
+                <div class="edu-school"><a href="https://www.qdu.edu.cn/" target="_blank" rel="noopener" style="color:inherit;border:0">Qingdao University</a></div>
+                <div class="edu-time">2021 — 2025</div>
+              </div>
+            </div>
+            <div class="edu-right">
+              <p><a href="https://zdh.qdu.edu.cn/" target="_blank" rel="noopener">School of Automation</a></p>
+              <p>Bachelor's degree in Automation</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!-- Footer -->
-<footer class="site-footer">
-  <div class="wrap">
+  <footer class="site-footer">
     <span>shay.chen · 陈潇逸</span>
-    <a href="#top">↑ Back to top</a>
-  </div>
-</footer>
+    <a href="#top">
+      <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+      Back to top
+    </a>
+  </footer>
+
+</div>
 
 <script>
-const observer = new IntersectionObserver((entries) => {
+const io = new IntersectionObserver((entries) => {
   entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('visible');
-      observer.unobserve(e.target);
-    }
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   });
-}, { threshold: 0.15 });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+const bar = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+}, { passive: true });
 </script>
 
 </body>
